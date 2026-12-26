@@ -1,0 +1,21 @@
+{
+  "name": "Optimized 1.7.10",
+  "author": "erialsan",
+  "recommendedRam": 4096,
+  "lwjgl3ify": {
+    "repo": "GTNewHorizons/lwjgl3ify"
+  },
+  "mods": [
+    { "repo": "GTNewHorizons/Angelica" },
+    { "repo": "GTNewHorizons/Hodgepodge" },
+    { "repo": "embeddedt/ArchaicFix" },
+    { "repo": "jss2a98aj/BugTorch" },
+    { "repo": "makamys/CoreTweaks" },
+    { "repo": "GTNewHorizons/supernova" },
+    { "repo": "FalsePattern/EndlessIDs" },
+    { "repo": "LegacyModdingMC/UniMixins", "asset": "+unimixins-all-1.7.10-*.jar" },
+    { "repo": "GTNewHorizons/GTNHLib" },
+    { "repo": "FalsePattern/FalsePatternLib" },
+    { "repo": "LegacyModdingMC/ChunkAPI" }
+  ]
+}

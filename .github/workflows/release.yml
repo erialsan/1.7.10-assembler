@@ -1,0 +1,118 @@
+name: Release
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Force release even when no mod or config changed"
+        type: boolean
+        default: false
+      tag:
+        description: "Optional explicit release tag (default: vYYYY.MM.DD)"
+        type: string
+        default: ""
+  push:
+    tags:
+      - "v*"
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Build assembler
+        run: go build -o modpack-assembler .
+
+      - name: Fetch previous release manifest
+        run: |
+          gh release download --pattern build-manifest.json --output prev-manifest.json || true
+
+      - name: Check for updates
+        id: check
+        run: |
+          set +e
+          if [ -f prev-manifest.json ]; then
+            ./modpack-assembler resolve --prev prev-manifest.json --exit-code
+            rc=$?
+          else
+            ./modpack-assembler resolve
+            rc=$?
+          fi
+          set -e
+
+          if [ "$rc" -eq 2 ]; then
+            if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.force }}" = "true" ]; then
+              echo "should_release=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "No updates detected; skipping release."
+              echo "should_release=false" >> "$GITHUB_OUTPUT"
+            fi
+          elif [ "$rc" -eq 0 ]; then
+            echo "should_release=true" >> "$GITHUB_OUTPUT"
+          else
+            exit "$rc"
+          fi
+
+      - name: Determine release tag
+        if: steps.check.outputs.should_release == 'true'
+        id: ver
+        run: |
+          if [ "${{ github.ref_type }}" = "tag" ]; then
+            tag="${GITHUB_REF_NAME}"
+          elif [ -n "${{ inputs.tag }}" ]; then
+            tag="${{ inputs.tag }}"
+          else
+            base="v$(TZ=Asia/Tokyo date +%Y.%m.%d)"
+            tag="$base"
+            n=2
+            while gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${tag}" >/dev/null 2>&1; do
+              tag="${base}-${n}"
+              n=$((n + 1))
+            done
+          fi
+          version="${tag#v}"
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+
+      - name: Build curseforge.zip and multimc.zip
+        if: steps.check.outputs.should_release == 'true'
+        run: |
+          args=(--version "${{ steps.ver.outputs.version }}" --out dist)
+          if [ -f prev-manifest.json ]; then
+            args+=(--prev prev-manifest.json)
+          fi
+          ./modpack-assembler build "${args[@]}"
+
+      - name: Publish GitHub Release
+        if: steps.check.outputs.should_release == 'true'
+        run: |
+          args=(
+            "${{ steps.ver.outputs.tag }}"
+            dist/curseforge.zip
+            dist/multimc.zip
+            dist/build-manifest.json
+            dist/SHA256SUMS.txt
+            --title "Optimized 1.7.10 ${{ steps.ver.outputs.tag }}"
+            --notes-file dist/release-notes.md
+          )
+          if [ "${{ github.ref_type }}" != "tag" ]; then
+            args+=(--target "${GITHUB_SHA}")
+          fi
+          gh release create "${args[@]}"
