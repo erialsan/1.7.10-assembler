@@ -10,12 +10,14 @@
     { "repo": "GTNewHorizons/Hodgepodge" },
     { "repo": "embeddedt/ArchaicFix" },
     { "repo": "jss2a98aj/BugTorch" },
-    { "repo": "makamys/CoreTweaks" },
+    { "repo": "GTNewHorizons/CoreTweaks" },
     { "repo": "GTNewHorizons/supernova" },
     { "repo": "FalsePattern/EndlessIDs" },
     { "repo": "LegacyModdingMC/UniMixins", "asset": "+unimixins-all-1.7.10-*.jar" },
     { "repo": "GTNewHorizons/GTNHLib" },
     { "repo": "FalsePattern/FalsePatternLib" },
-    { "repo": "LegacyModdingMC/ChunkAPI" }
+    { "repo": "LegacyModdingMC/ChunkAPI" },
+    { "repo": "GTNewHorizons/CodeChickenCore" },
+    { "repo": "GTNewHorizons/NotEnoughItems" }
   ]
 }

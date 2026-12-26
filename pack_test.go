@@ -45,12 +45,42 @@ func TestSelectRuntimeJar(t *testing.T) {
 			want: "angelica-2.2.61.jar",
 		},
 		{
-			name: "coretweaks",
+			name: "coretweaks-gtnh",
+			assets: []string{
+				"coretweaks-0.3.7-GTNH-api.jar",
+				"coretweaks-0.3.7-GTNH-dev-preshadow.jar",
+				"coretweaks-0.3.7-GTNH-dev.jar",
+				"coretweaks-0.3.7-GTNH-sources.jar",
+				"coretweaks-0.3.7-GTNH.jar",
+			},
+			want: "coretweaks-0.3.7-GTNH.jar",
+		},
+		{
+			name: "coretweaks-nomixin-excluded",
 			assets: []string{
 				"CoreTweaks-1.7.10-0.3.3.2+nomixin.jar",
 				"CoreTweaks-1.7.10-0.3.3.2.jar",
 			},
 			want: "CoreTweaks-1.7.10-0.3.3.2.jar",
+		},
+		{
+			name: "notenoughitems",
+			assets: []string{
+				"NotEnoughItems-2.9.38-GTNH-dev-preshadow.jar",
+				"NotEnoughItems-2.9.38-GTNH-dev.jar",
+				"NotEnoughItems-2.9.38-GTNH-sources.jar",
+				"NotEnoughItems-2.9.38-GTNH.jar",
+			},
+			want: "NotEnoughItems-2.9.38-GTNH.jar",
+		},
+		{
+			name: "codechickencore",
+			assets: []string{
+				"CodeChickenCore-1.5.3-dev.jar",
+				"CodeChickenCore-1.5.3-sources.jar",
+				"CodeChickenCore-1.5.3.jar",
+			},
+			want: "CodeChickenCore-1.5.3.jar",
 		},
 		{
 			name: "unimixins",

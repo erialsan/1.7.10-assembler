@@ -4,20 +4,22 @@ Minecraft 1.7.10 (`Forge 10.13.4.1614` + `lwjgl3ify`) 向けの最適化ベー�
 
 ## 含まれる Mod
 
-[`pack.json`](pack.json) に定義された 12 リポジトリの最新リリースから本体 `.jar`（および `lwjgl3ify` の `-curse.zip` / `-multimc.zip`）を取得します。
+[`pack.json`](pack.json) に定義された 14 リポジトリの最新リリースから本体 `.jar`（および `lwjgl3ify` の `-curse.zip` / `-multimc.zip`）を取得します。
 
 - `GTNewHorizons/lwjgl3ify`
 - `GTNewHorizons/Angelica`
 - `GTNewHorizons/Hodgepodge`
 - `embeddedt/ArchaicFix`
 - `jss2a98aj/BugTorch`
-- `makamys/CoreTweaks`
+- `GTNewHorizons/CoreTweaks`
 - `GTNewHorizons/supernova`
 - `FalsePattern/EndlessIDs`
 - `LegacyModdingMC/UniMixins`
 - `GTNewHorizons/GTNHLib`
 - `FalsePattern/FalsePatternLib`
 - `LegacyModdingMC/ChunkAPI`
+- `GTNewHorizons/CodeChickenCore`
+- `GTNewHorizons/NotEnoughItems`
 
 ## 使い方
 
